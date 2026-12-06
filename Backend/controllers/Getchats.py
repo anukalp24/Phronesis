@@ -36,7 +36,6 @@ async def getchats(request , chat_id):
 
     except Exception as error:
         print("ERROR:", repr(error))
-
         return JSONResponse(
             status_code=500,
             content={

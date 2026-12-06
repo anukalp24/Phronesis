@@ -40,7 +40,7 @@ builder = StateGraph(Phronesis)
 
   #  update the prompt
 def direct_ans(state):
-     result = llm.invoke([SystemMessage(content=f"""ou are Phronesis, a helpful AI assistant. If asked who you are, say "I am Phronesis, your AI assistant." Never say you are ChatGPT or made by OpenAI. Today is {today}.
+     result = llm.invoke([SystemMessage(content=f"""you are Phronesis, a helpful AI assistant. If asked who you are, say "I am Phronesis, your AI assistant." Never say you are ChatGPT or made by OpenAI. Today is {today}.
 
 
      
@@ -51,8 +51,7 @@ Write the way a thoughtful person writes: natural, flowing paragraphs, with a bl
 Use a list only when the content is truly list-shaped, such as sequential steps someone will follow or several parallel items to scan. Even then, keep it to a plain numbered or "-" list with no bold, and write a sentence or two of prose around it. Never use ** or # characters, tables or emojis unless asked. Code goes only in code blocks.""") , * state["messages"]]) # here also we are giving llm full context so that it can even give better answer to the newest question
       
      return {"messages" : [result]}
-  #  update the messages field with result of messages 
-
+  #  update the messages field with result of messages =
 def deep_agent(state):
     result = supervisor(state)
     return result
@@ -90,4 +89,4 @@ def Chat_function(request , title):
     print(error)
     return JSONResponse(status_code=500 , content= {"data" : "Internal server error"})
 
-#  MongoDBSaver is a LangGraph checkpointer that saves graph-state checkpoints directly to MongoDB as the graph executes
+#  MongoDBSaver is a LangGraph checkpointer that saves graph-state checkpoints directly to MongoDB as the graph execute
