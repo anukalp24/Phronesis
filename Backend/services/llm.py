@@ -14,5 +14,7 @@ LITELLM_BASE_URL = os.getenv("LITELLM_BASE_URL")
 LITELLM_MASTER_KEY= os.getenv("LITELLM_MASTER_KEY")
 
 # # centeralized llm client
-llm = ChatOpenAI(model="crew-ai-model" , base_url=LITELLM_BASE_URL , api_key=LITELLM_MASTER_KEY)  
+llm = ChatOpenAI(model="crew-ai-model" , base_url=LITELLM_BASE_URL , api_key=LITELLM_MASTER_KEY  , max_retries=0,   # let LiteLLM handle retries, not the client
+    timeout=60, )  
 
+# it retuires 2 times default 

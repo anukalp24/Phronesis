@@ -4,14 +4,19 @@ model_list:
     litellm_params:
       model: groq/openai/gpt-oss-120b
       api_key: os.environ/GROQ_API_KEY
+      timeout: 50
+      max_tokens: 3000
 
   - model_name: crew-ai-fallback
     litellm_params:
       model: gemini/gemini-3.5-flash
       api_key: os.environ/GEMINI_API_KEY
+      timeout: 50
+      max_tokens: 3000
 
 router_settings:
-  num_retries: 2
+  num_retries: 1
+  timeout: 50
   fallbacks:
    - crew-ai-model : ["crew-ai-fallback"]
 

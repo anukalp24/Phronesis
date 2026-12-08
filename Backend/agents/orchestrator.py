@@ -15,13 +15,17 @@ structuredllm = llm.with_structured_output(RoutingDecision)
 # Routing decision
 def orchestrator(state):
     print("orchestrator runned")
-    response = structuredllm.invoke([SystemMessage(content="""Route the user's latest request. Use history only for context.
+    response = structuredllm.invoke([SystemMessage(content="""Route the user's latest message. Use earlier messages only for context.
 
-deep_agent: ONLY if it needs live web info or sourced research (current prices, shopping links, latest models/versions/news, "search for", up-to-date comparisons).
+deep_agent: the task needs live or sourced information, complex coding, or the user's own connected data.
+- Live or sourced info: current prices or availability, latest models, versions or news, "search for", up-to-date comparisons, answers that need source links.
+- Complex coding: anything that needs more than one file, a backend or database, an API, authentication, a framework project (React, FastAPI, etc.), or an architecture or design plan. Also large refactors and debugging across several files.
+- Connected data: questions about the user's own GitHub repos or files.
 
-direct: everything else, including ALL coding (build, write, fix, explain code, even long ones), explanations, math, writing, advice and chat.
+direct: everything else. That includes basic coding (short scripts, single functions, small fixes, explaining code, syntax questions, simple examples), explanations, math, writing, advice, chat, and follow-ups that can be answered from the conversation so far (e.g. "summarize that", "which one is best from your list?").
+Building a simple single-file program (a to-do list, calculator, game, small script, or a single HTML file) is basic coding, so choose direct.
 
-Coding alone never needs deep_agent. Pick the cheapest route; if unsure, direct. Return only the routing decision.""") , * state["messages"]])
+If a follow-up asks for new facts that are not already in the conversation, choose deep_agent. If unsure, choose direct..""") , * state["messages"]])
     return  {"route" : response.route}
 # this will update the state bro
 # LLM will look at the newest message because of the prompt but i changed it now we are givign full context so the llm will make the accurate decision while routing

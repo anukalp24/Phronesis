@@ -85,6 +85,8 @@ def Chat_function(request , title):
             content=jsonable_encoder({"data": result["messages"] , "title" : title}) 
         )
  except Exception as error:
+    if "429" in str(error) or "rate" in str(error).lower():
+     return JSONResponse(status_code=429, content={"data": "The AI service is busy right now. Please try again later."})
     # return JSONResponse(status_code=500 , content= jsonable_encoder({"data" : result["messages"]}))
     print(error)
     return JSONResponse(status_code=500 , content= {"data" : "Internal server error"})
